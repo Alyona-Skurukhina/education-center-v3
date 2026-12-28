@@ -5,6 +5,7 @@ import org.mapstruct.Mapping;
 import ru.education.dto.request.ParentRequestDto;
 import ru.education.dto.response.ParentResponseDto;
 import ru.education.model.Parent;
+import ru.education.model.Student;
 
 import java.util.List;
 
@@ -12,11 +13,18 @@ import java.util.List;
 public interface ParentMapper {
 
     @Mapping(target = "id", ignore = true)
-    @Mapping(target = "student", ignore = true)
+    @Mapping(target = "students", ignore = true)
     Parent toEntity(ParentRequestDto dto);
 
-    @Mapping(target = "studentId", source = "student.id")
+    @Mapping(target = "studentNames", source = "students")
     ParentResponseDto toDto(Parent parent);
 
     List<ParentResponseDto> toDtoList(List<Parent> parents);
+
+    default String mapStudentToName(Student student) {
+        if (student == null) {
+            return null;
+        }
+        return student.getLastName() + " " + student.getFirstName();
+    }
 }

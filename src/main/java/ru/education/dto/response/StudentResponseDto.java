@@ -1,4 +1,5 @@
 package ru.education.dto.response;
+
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -12,6 +13,7 @@ import java.util.Set;
 @AllArgsConstructor
 @Builder
 public class StudentResponseDto {
+
     private Long id;
     private String firstName;
     private String lastName;
@@ -20,5 +22,6 @@ public class StudentResponseDto {
     private String school;
     private String notes;
     private Long parentId;
+    private String contractNumber;
     private Set<String> courseNames;
 }

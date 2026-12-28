@@ -11,12 +11,15 @@ import java.util.List;
 
 @Mapper(componentModel = "spring")
 public interface StudentMapper {
-    @Mapping(target = "parent", ignore = true)
+
     @Mapping(target = "id", ignore = true)
+    @Mapping(target = "parent", ignore = true)
+    @Mapping(target = "profile", ignore = true)
     @Mapping(target = "courses", ignore = true)
     Student toEntity(StudentRequestDto dto);
 
     @Mapping(target = "parentId", source = "parent.id")
+    @Mapping(target = "contractNumber", source = "profile.contractNumber")
     @Mapping(target = "courseNames", source = "courses")
     StudentResponseDto toDto(Student student);
 
