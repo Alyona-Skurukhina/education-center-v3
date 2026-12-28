@@ -16,8 +16,8 @@ public interface CourseMapper {
     Course toEntity(CourseRequestDto dto);
 
     @Mapping(target = "subjectId", source = "subject.id")
+    @Mapping(target = "subjectName", source = "subject.subjectName")
     CourseResponseDto toDto(Course course);
 
-    @Mapping(target = "subjectName", source = "subject.subjectName")
     List<CourseResponseDto> toDtoList(List<Course> courses);
 }
