@@ -9,5 +9,4 @@ public class EducationCenterV3Application {
 	public static void main(String[] args) {
 		SpringApplication.run(EducationCenterV3Application.class, args);
 	}
-
 }
