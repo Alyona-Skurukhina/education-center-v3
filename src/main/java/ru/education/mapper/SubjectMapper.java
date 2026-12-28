@@ -15,7 +15,6 @@ public interface SubjectMapper {
     @Mapping(target = "courses", ignore = true)
     Subject toEntity(SubjectRequestDto dto);
 
-
     SubjectResponseDto toDto(Subject subject);
     List<SubjectResponseDto> toDtoList(List<Subject> subjects);
 }
