@@ -9,4 +9,5 @@ import java.util.Optional;
 public interface ParentRepository extends JpaRepository<Parent, Long> {
     Optional<Parent> findByPhone (String phone);
     List<Parent> findByLastNameIgnoreCase(String lastName);
+    boolean existsByPhone(String phone);
 }

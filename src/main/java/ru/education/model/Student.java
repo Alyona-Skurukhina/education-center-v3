@@ -41,7 +41,7 @@ public class Student {
     private String notes;
 
     // Связь 1 к 1 с родителем
-    @OneToOne(cascade = CascadeType.ALL)
+    @OneToOne()
     @JoinColumn(name = "parent_id", referencedColumnName = "parent_id", unique = true)
     private Parent parent;
 
