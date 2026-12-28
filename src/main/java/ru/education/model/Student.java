@@ -40,10 +40,14 @@ public class Student {
     @Column(length = 50)
     private String notes;
 
-    // Связь 1 к 1 с родителем
-    @OneToOne()
-    @JoinColumn(name = "parent_id", referencedColumnName = "parent_id", unique = true)
+    // Связь многие к одному с родителем (один родитель -> много детей)
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "parent_id", nullable = false)
     private Parent parent;
+
+    // Связь 1 к 1 с личной картой/договором ученика
+    @OneToOne(mappedBy = "student", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
+    private StudentProfile profile;
 
     // Связь многие ко многим с курсами (таблица enrollments)
     @ManyToMany(fetch = FetchType.LAZY)
@@ -56,29 +60,31 @@ public class Student {
     private Set<Course> courses = new HashSet<>();
 
     @Override
-    public boolean equals(Object obj){
+    public boolean equals(Object obj) {
         if (this == obj) return true;
         if (!(obj instanceof Student other)) return false;
         return id != null && Objects.equals(id, other.id);
     }
+
     @Override
     public int hashCode() {
         return getClass().hashCode();
     }
 
-    public void addCourse(Course course){
+    public void addCourse(Course course) {
         this.courses.add(course);
         course.getStudents().add(this);
     }
 
-    public void removeCourse(Course course){
+    public void removeCourse(Course course) {
         this.courses.remove(course);
         course.getStudents().remove(this);
     }
 
-    public void setParent(Parent parent){
-        this.parent = parent;
-        if (parent != null){
-        parent.setStudent(this);}
+    public void setProfile(StudentProfile profile) {
+        this.profile = profile;
+        if (profile != null) {
+            profile.setStudent(this);
+        }
     }
 }

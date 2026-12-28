@@ -3,6 +3,8 @@ package ru.education.model;
 import jakarta.persistence.*;
 import lombok.*;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Objects;
 
 @Entity
@@ -31,8 +33,14 @@ public class Parent {
     @Column(name = "phone", nullable = false, length = 12, unique = true)
     private String phone;
 
-    @OneToOne(mappedBy = "parent")
-    private Student student;
+    @OneToMany(mappedBy = "parent", fetch = FetchType.LAZY)
+    @Builder.Default
+    private List<Student> students = new ArrayList<>();
+
+    public void addStudent(Student student){
+        this.students.add(student);
+        student.setParent(this);
+    }
 
     @Override
     public boolean equals(Object obj) {
